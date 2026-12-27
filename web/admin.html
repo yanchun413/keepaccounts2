@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小蓝记账 · 管理台</title><link rel="icon" href="/assets/xiaolan.svg"><link rel="stylesheet" href="/assets/site.css"></head><body><header><a href="/" class="brand"><img src="/assets/xiaolan.svg" alt="" width="38">小蓝记账</a><button hidden id="exit">退出管理</button></header>
+<main class="workspace" data-app="ledger"><form class="card" id="login" hidden><h2>管理员登录</h2><label>用户名<input name="name" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">进入管理台</button></form>
+<p id="status" role="status"></p><section hidden id="console"><div class="heading"><h2>云账号管理台</h2><a href="https://useai.example.com/manage">AI 服务管理 ↗</a><button id="reload">刷新</button></div>
+
+<div class="heading"><h3 id="count"></h3><input id="filter" placeholder="按用户名筛选" type="search" aria-label="筛选"></div><div id="rows"></div></section></main><script src="/assets/admin.js"></script></body></html>

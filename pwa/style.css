@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{--accent:#066fa7;--paper:#fff;--bg:#f3f9fd;--text:#193649;--muted:#587182;background:var(--bg);color:var(--text);font:16px/1.5 system-ui;margin:0}
+body.dark{--text:#f2f8ff;--muted:#aac2d3;--bg:#13202c;--paper:#213344;--accent:#9cdeff;color-scheme:dark}
+main,nav{max-width:590px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 110px}
+nav:not(:empty){position:fixed;inset:auto 0 0;display:flex;background:var(--paper);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 20px #13415e08}
+nav:empty{display:none}
+h1,h2,p{margin:0 0 12px;overflow-wrap:anywhere}h1{font-size:24px;letter-spacing:.04em}h2{font-size:20px}
+button,input,select,textarea{background:var(--paper);color:inherit;padding:14px;border:0;border-radius:15px;font:inherit;width:100%;min-width:0;text-align:left;margin:4px 0}
+button{cursor:pointer}button:active{opacity:.72}.flex,.summary{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.flex>*{min-width:0;flex:1}.flex button,nav button{text-align:center;padding:10px 5px;font-size:15px}
+.flex h1{flex:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.primary,.on,.summary{background:color-mix(in srgb,var(--accent) 13%,var(--paper));color:var(--accent);font-weight:650;text-align:center}
+.summary{padding:16px;border-radius:20px;margin:14px 0;text-align:left;font-size:19px;flex-wrap:wrap}
+small,label,p{display:block;color:var(--muted);font-size:14px;font-weight:400}label{margin-top:15px}label>*{color:var(--text);font-size:16px}
+.entry{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;overflow-wrap:anywhere}
+.entry i{font-style:normal;font-size:22px}output{position:fixed;bottom:20%;left:50%;transform:translateX(-50%);background:#193649;color:white;border-radius:16px;padding:14px;width:max-content;max-width:90%}
+meter{display:block;width:100%;height:12px}meter::-webkit-meter-optimum-value{background:var(--accent)}
+.logo{width:65px;margin:8vh 0 18px}.primary{margin-top:15px}.flex .primary{margin-top:4px}
+.danger{color:#c64151;text-align:center}#sync{font-size:12px;color:var(--muted);margin:6px 0}
+input[inputmode=decimal]{font-size:30px;font-weight:700;color:var(--accent)}textarea,button small{overflow-wrap:anywhere}
+
+.logo{border-radius:25%}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid button{text-align:center;overflow-wrap:anywhere}
+
+.face{width:72px;height:72px;border-radius:50%;margin:12px 0}

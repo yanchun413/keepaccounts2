@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+*.db*
+.env
+*.apk
+*.jks
+*.keystore
+*.log
+*.pyc
+miniprogram/project.private.config.json
+runtime/

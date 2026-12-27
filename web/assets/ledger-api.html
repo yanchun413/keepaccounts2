@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>账本操作 API · 小蓝记账</title><link rel="stylesheet" href="/assets/site.css">
+<style>main{max-width:830px;padding:36px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #dae6ef;border-radius:12px;padding:18px}h2{margin-top:42px;font-size:23px}code{overflow-wrap:anywhere}</style></head>
+<body><header><a class="brand" href="/"><img src="/assets/xiaolan.svg" alt="" width="36">小蓝记账</a><a href="/user">云账号登录</a></header>
+<main>
+<h1>账本操作 API</h1>
+<p>登录云账号，在「我的 → 账本操作 API」生成密钥。每个账号同时有一把有效密钥，生成后 7 天到期。查看不续期，刷新会立即替换旧密钥。撤销、重置密码、换绑邮箱、停用、清空云端账本或降级都会使密钥失效。</p>
+<p>持有人可以读写这个账号的整个云账本。密钥存入可信工具的密钥管理区，通过请求头传递。不要放进聊天内容、网址、日志或公开代码。暂停 APP 同步不会撤销密钥，停止对外授权请点「撤销密钥」。</p>
+<pre>POST https://keepaccounts2.example.com/api/v1/ledger
+Authorization: Bearer &lt;操作密钥&gt;
+Content-Type: application/json</pre>
+<p>下列每个 JSON 对象都是一个独立请求。无需用户名或用户 ID。示例 ID、版本号和金额仅作演示。写入前请核对用户意图，删除前核对目标账单。</p>
+<h2>1　查询账单</h2>
+<pre>{"action":"list","limit":100,"after":0}</pre>
+<p>返回 entries 和 next，按修订号升序分页。将 next 用作下一次的 after，直到 next 为 null。每页 1 至 500 条，跳过已删除记录，即使当前页为空也要检查 next。每条返回 id、op、time、kind、cents、note、manual、keyword、ai 和最终分类 category 等字段。</p>
+<h2>2　新增或批量导入</h2>
+<pre>{
+  "action":"import",
+  "requestId":"fd332b33-3775-4db0-9d69-befcc2a7560e",
+  "entries":[
+    {"kind":"支出","cents":1250,"time":"2026-12-24 08:15:00","note":"早餐","manual":"餐饮"},
+    {"kind":"收入","cents":20000,"time":null,"note":"补贴"}
+  ]
+}</pre>
+<p>每批 1 至 500 笔，整批成功或失败。每个新批次生成新的 UUID，网络重试沿用相同 requestId，重复提交返回 409。金额为非负整数分，类型为「收入」「支出」「不计收支」。时间按账本当地时间填写，未知时填 null，不纳入收支合计。manual 必须为已有分类，留空请用 null。新增均按手动录入保存，无 AI 轮次。</p>
+<h2>3　改金额、备注或指定分类</h2>
+<pre>{
+  "action":"update",
+  "id":"&lt;账单 id&gt;",
+  "op":"&lt;当前账单 op&gt;",
+  "cents":1500,
+  "manual":"餐饮"
+}</pre>
+<p>只传需要修改的 kind、cents、time、note、manual。manual 设为 null 可恢复自动分类。原有 AI 推荐与轮次不会被覆盖。更新后使用返回的新 op。</p>
+<h2>4　删除单笔</h2>
+<pre>{"action":"delete","id":"&lt;账单 id&gt;","op":"&lt;当前账单 op&gt;"}</pre>
+<h2>5　读取和配置分类规则</h2>
+<pre>{"action":"settings"}</pre>
+<p>返回 categories、可选的 icons（分类名到图标的映射）、rules、checkAll 和配置版本 op。先读取再修改。categories 和 rules 按完整列表替换，未传的字段保留。下面的示例仅切换 AI 去重范围，true 检查全部账单，false 仅检查已确认的 AI 账单。</p>
+<pre>{"action":"configure","op":"&lt;配置 op&gt;","checkAll":true}</pre>
+<p>新增分类时将新名称追加到原 categories 数组。每条规则的格式如下，按数组顺序匹配备注，首条启用且命中的规则生效。更改规则后全部账单按新规则计算，指定分类优先。</p>
+<p>一条规则可填写多个关键词，用英文逗号分隔。备注包含其中任意一个即可命中，按顺序取第一条启用且命中的规则。每条规则最多 300 个关键词，每个关键词最多 40 个字，全部规则合计最多 1000 个关键词。</p><pre>{"word":"早餐,咖啡,面包","category":"餐饮","enabled":true}</pre>
+<h2>常见返回码</h2>
+<p>200 成功。401 密钥错误、已撤销或过期。404 账单不存在或不属于此账号。409 版本冲突、重复批次或分类仍被占用，请重新查询并核对。422 字段或格式有误。</p>
+</main></body></html>

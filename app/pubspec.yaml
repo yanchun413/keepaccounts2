@@ -1,0 +1,23 @@
+name: xiaolan
+description: 小蓝记账
+publish_to: none
+version: 1.0.20+22
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.14.0
+  sqflite: ^2.4.7
+  uuid: ^4.7.0
+  http: ^1.7.0
+  flutter_secure_storage: ^10.3.4
+  file_picker: 10.3.10
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+

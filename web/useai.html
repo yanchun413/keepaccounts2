@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UseAI · 管理台</title><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css?v=109"><link rel="stylesheet" href="/assets/useai.css?v=110"></head><body><header><strong class="brand"><img src="/assets/mark.svg" width="38" alt="">UseAI</strong><button hidden id="exit">退出管理</button></header>
+<main class="workspace" data-app="ai"><form class="card" id="login" hidden><h2>管理员登录</h2><label>用户名<input name="name" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">进入管理台</button></form>
+<p id="status" role="status"></p><section hidden id="console">
+<div class="heading"><div id="trail"></div><button id="reload">刷新</button></div>
+<div id="rows"></div><div id="settings" hidden>
+<details class="tools"><summary>服务开关与停用名单</summary><div id="switches"></div></details>
+<details class="tools"><summary>识别提示词</summary>
+<select id="promptType" aria-label="识别类型"><option value="image">图片识别</option><option value="text">文字识别</option></select>
+<form id="promptForm"><div id="promptEditor"></div><h3>输出格式 · 只读</h3><p id="format"></p>
+<button class="primary">保存提示词</button> <output id="saveInfo"></output></form></details>
+</div><details id="logs" hidden class="tools"><summary>诊断日志</summary><p>最近 500 条 · 保存 30 天 · 仅显示脱敏信息</p>
+<div class="logFilter"><input type="search" id="logSearch" placeholder="账号、设备、追踪编号或错误类型"><input type="date" id="logDay" aria-label="筛选日期"><label><input type="checkbox" id="errorsOnly" checked> 仅错误</label></div>
+<div id="diagnostics"></div></details></section></main><script src="/assets/useai.js?v=110"></script></body></html>

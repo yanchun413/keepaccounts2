@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/book/index"],
+  "window": {
+    "navigationBarTitleText": "小蓝记账",
+    "navigationBarBackgroundColor": "#f5f9fe",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true
+  }
+}

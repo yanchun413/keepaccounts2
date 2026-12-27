@@ -1,0 +1,3 @@
+-r ../backend/requirements.txt
+cryptography>=44,<52
+defusedxml==0.7.1
